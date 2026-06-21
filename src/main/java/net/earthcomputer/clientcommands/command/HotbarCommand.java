@@ -2,8 +2,6 @@ package net.earthcomputer.clientcommands.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.HotbarManager;
 import net.minecraft.client.Minecraft;
@@ -19,8 +17,6 @@ import static com.mojang.brigadier.arguments.IntegerArgumentType.*;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.*;
 
 public class HotbarCommand {
-
-    private static final SimpleCommandExceptionType NOT_CREATIVE_EXCEPTION = new SimpleCommandExceptionType(Component.translatable("commands.chotbar.notCreative"));
 
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
         dispatcher.register(literal("chotbar")
@@ -49,13 +45,10 @@ public class HotbarCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static int restore(FabricClientCommandSource source, int index) throws CommandSyntaxException {
+    private static int restore(FabricClientCommandSource source, int index) {
         Minecraft minecraft = source.getClient();
 
         LocalPlayer player = source.getPlayer();
-        if (!player.getAbilities().instabuild) {
-            throw NOT_CREATIVE_EXCEPTION.create();
-        }
 
         HotbarManager manager = minecraft.getHotbarManager();
         Hotbar hotbar = manager.get(index - 1);

@@ -22,7 +22,6 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.*;
 
 public class CGiveCommand {
 
-    private static final SimpleCommandExceptionType NOT_CREATIVE_EXCEPTION = new SimpleCommandExceptionType(Component.translatable("commands.cgive.notCreative"));
     private static final SimpleCommandExceptionType NO_SPACE_EXCEPTION = new SimpleCommandExceptionType(Component.translatable("commands.cgive.noSpace"));
 
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext context) {
@@ -35,9 +34,6 @@ public class CGiveCommand {
 
     private static int give(FabricClientCommandSource source, ItemInput itemInput, int count) throws CommandSyntaxException {
         LocalPlayer player = source.getPlayer();
-        if (!player.isCreative()) {
-            throw NOT_CREATIVE_EXCEPTION.create();
-        }
         MultiPlayerGameMode interactionManager = source.getClient().gameMode;
         assert interactionManager != null;
 
